@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+<title>Wassim Kassem · Electrical &amp; Computer Engineering</title>
+<meta name="description" content="Wassim Kamel Kassem — ECE at AUB (4.0), incoming Columbia MSEE (Tesla Scholar). Hardware, digital design, and applied machine learning." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #0a0e14;
+    --bg2: #0f1520;
+    --bg3: #141b28;
+    --card: #131a26;
+    --border: #1f2a3d;
+    --border-strong: #2a3852;
+    --text: #e6ecf5;
+    --text-dim: #9aa6bd;
+    --text-muted: #6b7794;
+    --accent: #7fb8ff;
+    --accent2: #5fd6c0;
+    --accent-warm: #e6c88a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  a { color: var(--accent); text-decoration: none; transition: color .2s; }
+  a:hover { color: var(--accent2); }
+
+  /* Layout */
+  main { max-width: 960px; margin: 0 auto; padding: 0 32px; }
+
+  /* Nav */
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(10, 14, 20, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-inner {
+    max-width: 960px; margin: 0 auto; padding: 16px 32px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .nav-brand {
+    font-family: 'Fraunces', serif; font-weight: 500; font-size: 16px;
+    letter-spacing: 0.3px;
+  }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a {
+    color: var(--text-dim); font-size: 13px;
+    letter-spacing: 0.4px; text-transform: uppercase; font-weight: 500;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* Hero */
+  .hero { padding: 100px 0 80px; }
+  .hero .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--accent2); margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400; font-size: clamp(44px, 6vw, 68px);
+    line-height: 1.05; letter-spacing: -1px;
+    margin-bottom: 24px;
+  }
+  .hero h1 em { font-style: italic; color: var(--accent-warm); }
+  .hero .lead {
+    font-size: 19px; color: var(--text-dim); max-width: 640px;
+    line-height: 1.55; margin-bottom: 40px;
+  }
+  .hero .cta { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 22px; border-radius: 6px;
+    font-size: 14px; font-weight: 500;
+    transition: all .2s; border: 1px solid transparent;
+    font-family: inherit;
+  }
+  .btn-primary {
+    background: var(--accent); color: var(--bg);
+    border-color: var(--accent);
+  }
+  .btn-primary:hover {
+    background: var(--accent2); color: var(--bg);
+    border-color: var(--accent2);
+  }
+  .btn-ghost {
+    background: transparent; color: var(--text);
+    border-color: var(--border-strong);
+  }
+  .btn-ghost:hover {
+    border-color: var(--accent); color: var(--accent);
+  }
+
+  /* Sections */
+  section.block { padding: 72px 0; border-top: 1px solid var(--border); }
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--text-muted); margin-bottom: 32px;
+  }
+  h2.section-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 500; font-size: 36px; line-height: 1.15;
+    letter-spacing: -0.5px; margin-bottom: 40px;
+  }
+  h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500; font-size: 22px;
+    margin-bottom: 6px; line-height: 1.3;
+  }
+  p { color: var(--text-dim); }
+  strong { color: var(--text); font-weight: 600; }
+
+  /* About */
+  .about p { font-size: 17px; line-height: 1.75; margin-bottom: 18px; max-width: 720px; }
+
+  /* Education */
+  .edu-item {
+    padding: 24px 0; border-bottom: 1px solid var(--border);
+    display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: start;
+  }
+  .edu-item:last-child { border-bottom: none; }
+  .edu-item h3 { margin-bottom: 4px; }
+  .edu-item .school-meta { color: var(--text-dim); font-size: 15px; margin-bottom: 8px; }
+  .edu-item .school-detail { color: var(--text-muted); font-size: 14px; line-height: 1.6; }
+  .edu-item .date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; color: var(--text-muted); white-space: nowrap;
+    letter-spacing: 0.5px;
+  }
+  .badge {
+    display: inline-block; padding: 3px 10px; border-radius: 4px;
+    background: rgba(230, 200, 138, 0.12);
+    color: var(--accent-warm);
+    font-size: 12px; font-weight: 500;
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.4px; margin-left: 8px;
+    border: 1px solid rgba(230, 200, 138, 0.25);
+  }
+
+  /* Experience */
+  .exp-item {
+    padding: 28px 0; border-bottom: 1px solid var(--border);
+  }
+  .exp-item:last-child { border-bottom: none; }
+  .exp-header {
+    display: grid; grid-template-columns: 1fr auto; gap: 24px;
+    align-items: baseline; margin-bottom: 12px;
+  }
+  .exp-item .role-meta { color: var(--text-dim); font-size: 14px; margin-bottom: 12px; }
+  .exp-item ul { list-style: none; padding: 0; }
+  .exp-item li {
+    color: var(--text-dim); font-size: 15px; line-height: 1.7;
+    padding-left: 20px; position: relative; margin-bottom: 8px;
+  }
+  .exp-item li::before {
+    content: "›"; position: absolute; left: 0;
+    color: var(--accent2); font-weight: 600;
+  }
+  .exp-item .date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; color: var(--text-muted); white-space: nowrap;
+    letter-spacing: 0.5px;
+  }
+
+  /* Projects */
+  .project-featured {
+    background: linear-gradient(180deg, var(--bg2) 0%, var(--card) 100%);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px; padding: 36px 32px; margin-bottom: 24px;
+  }
+  .project-featured .p-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; letter-spacing: 1.5px; color: var(--accent2);
+    text-transform: uppercase; margin-bottom: 12px;
+  }
+  .project-featured h3 { font-size: 26px; margin-bottom: 12px; }
+  .project-featured .p-desc { font-size: 16px; line-height: 1.7; margin-bottom: 20px; }
+  .stats-row {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 20px; margin: 24px 0; padding: 20px;
+    background: rgba(127, 184, 255, 0.04);
+    border: 1px solid rgba(127, 184, 255, 0.12);
+    border-radius: 8px;
+  }
+  .stat .num {
+    font-family: 'Fraunces', serif; font-weight: 500;
+    font-size: 30px; color: var(--accent); line-height: 1;
+  }
+  .stat .lbl {
+    font-size: 11px; color: var(--text-muted);
+    letter-spacing: 1px; text-transform: uppercase; margin-top: 6px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .p-stack {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px; color: var(--text-muted);
+    padding-top: 16px; border-top: 1px solid var(--border);
+    margin-top: 20px;
+  }
+
+  .project-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .project-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 8px; padding: 24px;
+    transition: border-color .2s, transform .2s;
+  }
+  .project-card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+  .project-card h3 { font-size: 18px; margin-bottom: 8px; }
+  .project-card .p-year {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px; color: var(--text-muted);
+    letter-spacing: 1px; margin-bottom: 10px;
+  }
+  .project-card p { font-size: 14px; line-height: 1.6; }
+  .project-card .p-stack {
+    font-size: 11px; margin-top: 14px; padding-top: 12px;
+  }
+
+  /* Skills */
+  .skills-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 32px;
+  }
+  .skill-group h4 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; color: var(--accent2);
+    letter-spacing: 1.5px; text-transform: uppercase;
+    margin-bottom: 14px; font-weight: 500;
+  }
+  .skill-group p {
+    font-size: 14.5px; color: var(--text-dim); line-height: 1.75;
+  }
+
+  /* Honors */
+  .honors-list {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .honor-item {
+    padding: 16px 20px; background: var(--card);
+    border: 1px solid var(--border); border-radius: 6px;
+    font-size: 14px; color: var(--text-dim);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .honor-item::before {
+    content: "◆"; color: var(--accent-warm);
+    font-size: 10px;
+  }
+
+  /* Contact */
+  .contact-card {
+    background: linear-gradient(135deg, var(--bg2) 0%, var(--bg3) 100%);
+    border: 1px solid var(--border-strong);
+    border-radius: 10px; padding: 48px 40px; text-align: center;
+  }
+  .contact-card h2 {
+    font-family: 'Fraunces', serif; font-weight: 400;
+    font-size: 34px; margin-bottom: 12px; letter-spacing: -0.5px;
+  }
+  .contact-card p {
+    font-size: 16px; margin: 0 auto 28px; max-width: 520px;
+  }
+  .contact-links { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  /* Footer */
+  footer {
+    padding: 40px 0 32px; text-align: center;
+    font-size: 12px; color: var(--text-muted);
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.5px;
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+  }
+
+  @media (max-width: 640px) {
+    main, .nav-inner { padding-left: 20px; padding-right: 20px; }
+    .nav-links { gap: 16px; }
+    .nav-links a { font-size: 11px; }
+    .hero { padding: 60px 0 40px; }
+    .exp-header, .edu-item { grid-template-columns: 1fr; }
+    .project-featured { padding: 28px 22px; }
+    .contact-card { padding: 36px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-brand">Wassim Kassem</div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="eyebrow">Electrical &amp; Computer Engineering · AUB '26 → Columbia MSEE</div>
+  <h1>Building at the <em>intersection</em><br>of silicon and intelligence.</h1>
+  <p class="lead">
+    Final-year ECE student at the American University of Beirut (4.0 GPA), incoming Columbia MSEE as a Tesla Scholar.
+    I work across digital hardware — Verilog, RISC-V, FPGAs — and applied machine learning, most recently on clinically-grounded medical AI systems that reach state-of-the-art on real diagnostic tasks.
+  </p>
+  <div class="cta">
+    <a class="btn btn-primary" href="#projects">See the work</a>
+    <a class="btn btn-ghost" href="https://github.com/wassimkassem" target="_blank" rel="noopener">GitHub ↗</a>
+    <a class="btn btn-ghost" href="https://www.linkedin.com/in/wassimkassem" target="_blank" rel="noopener">LinkedIn ↗</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="block about" id="about">
+  <div class="section-label">01 — About</div>
+  <h2 class="section-title">A dual-track engineer.</h2>
+  <p>
+    I'm <strong>Wassim Kamel Kassem</strong>, graduating this year from AUB's Faculty of Engineering &amp; Architecture with a B.E. in Electrical &amp; Computer Engineering and a minor in Applied Mathematics. This fall I'll move to New York to start an M.S. in Electrical Engineering at <strong>Columbia University</strong> as a <strong>Tesla Scholar</strong> — one of a small cohort admitted with merit distinction.
+  </p>
+  <p>
+    My work sits deliberately between two tracks that most people treat as separate. On the <strong>hardware side</strong>, I've designed a five-stage RISC-V pipelined processor, built and simulated FPGA logic in Verilog and VHDL during an internship at Beyond Silicon Solutions, and stabilized a ball-and-beam control system in MATLAB / Simulink. On the <strong>ML side</strong>, I've shipped two open-source medical-AI systems — one for brain MRI, one for speech-based Alzheimer's detection — both benchmarked against published work and, in one case, clinically validated by a physician.
+  </p>
+  <p>
+    I hold a 4.0/4.0 GPA, have made the Dean's Honor List every semester since registration, and graduate with High Distinction. Outside the technical work, I've taught data structures at AUB and privately tutored university STEM and SAT prep for six-plus years.
+  </p>
+</section>
+
+<!-- EDUCATION -->
+<section class="block" id="education">
+  <div class="section-label">02 — Education</div>
+  <h2 class="section-title">Academic path.</h2>
+
+  <div class="edu-item">
+    <div>
+      <h3>Columbia University <span class="badge">Tesla Scholar</span></h3>
+      <div class="school-meta">M.S. Electrical Engineering · New York, USA</div>
+      <div class="school-detail">Admitted with merit distinction as a Tesla Scholar. Program begins Fall 2026.</div>
+    </div>
+    <div class="date">2026 — 2028</div>
+  </div>
+
+  <div class="edu-item">
+    <div>
+      <h3>American University of Beirut</h3>
+      <div class="school-meta">B.E. Electrical &amp; Computer Engineering, Minor in Applied Mathematics · GPA 4.0 / 4.0</div>
+      <div class="school-detail">Dean's Honor List every semester since registration · President's Merit Scholarship recipient · Graduated with High Distinction.</div>
+    </div>
+    <div class="date">2022 — 2026</div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="block" id="experience">
+  <div class="section-label">03 — Experience</div>
+  <h2 class="section-title">Where I've worked.</h2>
+
+  <div class="exp-item">
+    <div class="exp-header">
+      <div>
+        <h3>Beyond Silicon Solutions</h3>
+        <div class="role-meta">Hardware Engineering Intern</div>
+      </div>
+      <div class="date">Oct — Dec 2025</div>
+    </div>
+    <ul>
+      <li>Built and simulated digital logic in <strong>Verilog and VHDL</strong> for FPGA-based designs, validating functional behavior through waveform analysis against design specifications.</li>
+      <li>Contributed to <strong>timing analysis</strong> and hardware–software co-design reviews alongside senior engineers, gaining hands-on exposure to production silicon design and verification workflows.</li>
+    </ul>
+  </div>
+
+  <div class="exp-item">
+    <div class="exp-header">
+      <div>
+        <h3>American University of Beirut</h3>
+        <div class="role-meta">Teaching Assistant — Data Structures &amp; Algorithms (EECE 330)</div>
+      </div>
+      <div class="date">Aug 2024 — Present</div>
+    </div>
+    <ul>
+      <li>Mentor students through <strong>C++ data-structures and algorithms</strong> labs; grade assignments and exams and coordinate lab logistics across the TA team.</li>
+    </ul>
+  </div>
+
+  <div class="exp-item">
+    <div class="exp-header">
+      <div>
+        <h3>Simple-A · Launch · iCademy</h3>
+        <div class="role-meta">Private STEM Tutor</div>
+      </div>
+      <div class="date">Sep 2021 — Present</div>
+    </div>
+    <ul>
+      <li><strong>6+ years</strong> tutoring university-level EE and mathematics (linear algebra, calculus, probability, PDEs, discrete math, numerical analysis) and high-school SAT Math &amp; English.</li>
+    </ul>
+  </div>
+
+  <div class="exp-item">
+    <div class="exp-header">
+      <div>
+        <h3>Stanford / DeepLearning.AI</h3>
+        <div class="role-meta">Machine Learning Specialization — Andrew Ng</div>
+      </div>
+      <div class="date">2025</div>
+    </div>
+    <ul>
+      <li>Completed the three-course program (supervised &amp; unsupervised learning, neural networks, ensemble methods); applied <strong>scikit-learn</strong> to real datasets, managing overfitting and the bias–variance tradeoff.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="block" id="projects">
+  <div class="section-label">04 — Projects</div>
+  <h2 class="section-title">Selected work.</h2>
+
+  <!-- FEATURED: NeuroLinguist -->
+  <div class="project-featured">
+    <div class="p-tag">Final Year Project · Machine Learning · 2026</div>
+    <h3>NeuroLinguist — Multi-Modal AI for Alzheimer's Detection from Speech</h3>
+    <p class="p-desc">
+      A task-routed ensemble of Logistic Regression, SVM, Random Forest, and XGBoost operating over 32 hand-crafted acoustic, linguistic, semantic, and disfluency biomarkers extracted from the DementiaBank Pitt Corpus. Deployed as an interpretable Flask + Docker web app with SHAP attributions and per-feature clinical breakdowns against population distributions.
+    </p>
+    <div class="stats-row">
+      <div class="stat"><div class="num">92.2%</div><div class="lbl">Accuracy</div></div>
+      <div class="stat"><div class="num">0.855</div><div class="lbl">Macro F1</div></div>
+      <div class="stat"><div class="num">+4.2pp</div><div class="lbl">vs. Benchmark</div></div>
+      <div class="stat"><div class="num">30×</div><div class="lbl">Feature Speedup</div></div>
+    </div>
+    <p class="p-desc">
+      Surpassed the published 88% benchmark and outperformed a fine-tuned <strong>BERT</strong> baseline (~85%) — showing that carefully engineered features can still beat large transformers on small clinical datasets. Acoustic feature extraction was cut from ~8 hours to ~15 minutes via Praat / Parselmouth.
+    </p>
+    <div class="p-stack">
+      Python · scikit-learn · XGBoost · spaCy · Sentence-BERT · SHAP · Flask · Docker
+    </div>
+    <div style="margin-top: 20px;">
+      <a class="btn btn-ghost" href="https://github.com/wassimkassem/NeuroLinguist" target="_blank" rel="noopener">Repository ↗</a>
+    </div>
+  </div>
+
+  <!-- FEATURED: NeuroVision -->
+  <div class="project-featured">
+    <div class="p-tag">Deep Learning · Medical Imaging · 2025</div>
+    <h3>NeuroVision — Brain-MRI Anomaly Detection</h3>
+    <p class="p-desc">
+      A six-model CNN segmentation ensemble (U-Net, UNet++, LinkNet, DGNet, R2Att-U-Net) fused by a Random Forest + XGBoost meta-learner, shipped with a real-time Gradio inference interface. <strong>Clinically validated by an AUB MRI resident (MD)</strong>.
+    </p>
+    <div class="stats-row">
+      <div class="stat"><div class="num">~93%</div><div class="lbl">Dice / F1</div></div>
+      <div class="stat"><div class="num">6</div><div class="lbl">Model Ensemble</div></div>
+      <div class="stat"><div class="num">MD</div><div class="lbl">Validated</div></div>
+    </div>
+    <div class="p-stack">
+      TensorFlow · Keras · scikit-learn · XGBoost · Gradio · Python
+    </div>
+    <div style="margin-top: 20px;">
+      <a class="btn btn-ghost" href="https://github.com/wassimkassem/NeuroVision" target="_blank" rel="noopener">Repository ↗</a>
+    </div>
+  </div>
+
+  <!-- SECONDARY GRID -->
+  <div class="project-grid" style="margin-top: 32px;">
+
+    <div class="project-card">
+      <div class="p-year">2024 · Digital Design</div>
+      <h3>RISC-V Pipelined Processor Datapath</h3>
+      <p>Five-stage pipelined datapath (fetch / decode / execute / memory / write-back) for the full <strong>RV32I</strong> ISA. Resolved data and control hazards via forwarding and stall logic to maximize instruction throughput.</p>
+      <div class="p-stack">Verilog · RISC-V · Digital Design</div>
+    </div>
+
+    <div class="project-card">
+      <div class="p-year">2024 · Digital Design</div>
+      <h3>Finite State Machine in Verilog</h3>
+      <p>Implemented an FSM from a defined state diagram using combinational and sequential logic driven by an oscillator-generated timing signal; validated operation through simulation and waveform analysis.</p>
+      <div class="p-stack">Verilog · FSM · Simulation</div>
+    </div>
+
+    <div class="project-card">
+      <div class="p-year">2024 · Control Systems</div>
+      <h3>Ball-and-Beam Control System</h3>
+      <p>Derived, linearized, and stabilized the system's mathematical model with a <strong>PID controller</strong> to regulate ball position; simulated in MATLAB / Simulink and validated through physical hardware.</p>
+      <div class="p-stack">MATLAB · Simulink · PID · Hardware</div>
+    </div>
+
+    <div class="project-card">
+      <div class="p-year">2023 · Signals &amp; Systems</div>
+      <h3>FM Radio Trans-Receiver</h3>
+      <p>Designed an FM transmit/receive chain in MATLAB with a frequency-selective filter circuit; selected component values to meet frequency-response specs and verified performance across frequency.</p>
+      <div class="p-stack">MATLAB · Analog Filters · Signal Processing</div>
+    </div>
+
+    <div class="project-card">
+      <div class="p-year">2024 · Full-Stack</div>
+      <h3>Roommate Finder Web App</h3>
+      <p>Built under AWS mentorship in Amazon's <strong>Industry Program 3.0 (AI/ML Track)</strong>: responsive React front end, Node.js back end, and a preference-based matching algorithm pairing students by budget and lifestyle.</p>
+      <div class="p-stack">React · Node.js · AWS · Matching Algorithms</div>
+    </div>
+
+    <div class="project-card">
+      <div class="p-year">2024 · Software Engineering</div>
+      <h3>Library Management System</h3>
+      <p>Java OOP system for borrowing, returns, and catalog management with database-backed real-time inventory tracking and search/filter functionality.</p>
+      <div class="p-stack">Java · OOP · SQL</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="block" id="skills">
+  <div class="section-label">05 — Technical Skills</div>
+  <h2 class="section-title">The toolkit.</h2>
+
+  <div class="skills-grid">
+    <div class="skill-group">
+      <h4>HDL &amp; Digital Design</h4>
+      <p>Verilog · VHDL · RISC-V (RV32I) · FPGA design · FSM design · Pipelining · Timing analysis · HW/SW co-design</p>
+    </div>
+
+    <div class="skill-group">
+      <h4>Circuits &amp; EDA</h4>
+      <p>Analog / digital / mixed-signal design · PSpice · OrCAD · EasyEDA · Ansys · Arduino · Microcontroller programming</p>
+    </div>
+
+    <div class="skill-group">
+      <h4>Modeling &amp; Control</h4>
+      <p>MATLAB / Simulink · Control systems · PID design · Signal processing</p>
+    </div>
+
+    <div class="skill-group">
+      <h4>Machine Learning &amp; Data</h4>
+      <p>PyTorch · TensorFlow · scikit-learn · XGBoost · SHAP · spaCy · Sentence-BERT · pandas · NumPy</p>
+    </div>
+
+    <div class="skill-group">
+      <h4>Programming Languages</h4>
+      <p>Python · C++ · Java · JavaScript · SQL · Assembly</p>
+    </div>
+
+    <div class="skill-group">
+      <h4>Web &amp; Tooling</h4>
+      <p>Flask · React · Node.js · Docker · Git</p>
+    </div>
+  </div>
+</section>
+
+<!-- HONORS -->
+<section class="block" id="honors">
+  <div class="section-label">06 — Leadership &amp; Honors</div>
+  <h2 class="section-title">Recognition.</h2>
+
+  <div class="honors-list">
+    <div class="honor-item">Tesla Scholar — Columbia University MSEE</div>
+    <div class="honor-item">President's Merit Scholarship — AUB</div>
+    <div class="honor-item">Dean's Honor List — every semester</div>
+    <div class="honor-item">Graduated with High Distinction — AUB</div>
+    <div class="honor-item">Member, IEEE (AUB chapter)</div>
+    <div class="honor-item">Member, ACM (AUB chapter)</div>
+    <div class="honor-item">Member, President's Merit Scholarship Club</div>
+    <div class="honor-item">SAT 1540 / 1600</div>
+    <div class="honor-item">Lebanese Baccalaureate 18/20 (Honors)</div>
+    <div class="honor-item">High-School Athlete of the Year (2019)</div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="block" id="contact">
+  <div class="section-label">07 — Contact</div>
+
+  <div class="contact-card">
+    <h2>Let's build something.</h2>
+    <p>Whether you're recruiting for a graduate program, hiring for a hardware or ML role, or just want to talk digital design or speech-as-biomarker research — I'd love to hear from you.</p>
+    <div class="contact-links">
+      <a class="btn btn-primary" href="mailto:wassim.kassem@outlook.com">wassim.kassem@outlook.com</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/in/wassimkassem" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-ghost" href="https://github.com/wassimkassem" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn btn-ghost" href="tel:+96170211923">+961 70 211 923</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Wassim Kamel Kassem · Beirut, Lebanon
+</footer>
+
+</main>
+</body>
+</html>
